@@ -1,0 +1,93 @@
+PASUL 4 - Modele Machine Learning și evaluare clinică
+======================================================================
+
+INFORMAȚII DATASET
+Dimensiune dataset model: (15603, 23)
+Dimensiune train: (12482, 10)
+Dimensiune test: (3121, 10)
+
+PREDICTORI FOLOSIȚI
+- player_age
+- player_position_encoded
+- total_appearances
+- total_minutes_played
+- avg_minutes_per_game
+- total_goals
+- total_assists
+- total_yellow_cards
+- total_red_cards
+- Games missed
+
+Variabila țintă: injury_severity
+
+DISTRIBUȚIA CLASELOR
+injury_severity
+Moderata    7297
+Severa      5411
+Usoara      2895
+Name: count, dtype: int64
+
+MODEL 1 - LOGISTIC REGRESSION
+Accuracy: 0.7648
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Usoara       0.62      0.83      0.71       579
+    Moderata       0.77      0.73      0.75      1460
+      Severa       0.89      0.78      0.83      1082
+
+    accuracy                           0.76      3121
+   macro avg       0.76      0.78      0.76      3121
+weighted avg       0.78      0.76      0.77      3121
+
+Confusion Matrix:
+[[ 480   99    0]
+ [ 286 1065  109]
+ [  14  226  842]]
+
+MODEL 2 - RANDOM FOREST CLASSIFIER
+Accuracy: 0.7706
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Usoara       0.64      0.65      0.65       579
+    Moderata       0.75      0.78      0.77      1460
+      Severa       0.87      0.82      0.85      1082
+
+    accuracy                           0.77      3121
+   macro avg       0.76      0.75      0.75      3121
+weighted avg       0.77      0.77      0.77      3121
+
+Confusion Matrix:
+[[ 377  195    7]
+ [ 200 1138  122]
+ [  11  181  890]]
+
+FEATURE IMPORTANCE - RANDOM FOREST
+              Predictor  Importanta
+           Games missed    0.524321
+             player_age    0.100692
+   total_minutes_played    0.067420
+   avg_minutes_per_game    0.064108
+      total_appearances    0.063057
+     total_yellow_cards    0.053860
+          total_assists    0.047789
+            total_goals    0.046801
+        total_red_cards    0.017328
+player_position_encoded    0.014623
+
+
+INTERPRETARE CLINICĂ:
+Modelul cu performanța cea mai bună pe setul de test este Random Forest, cu accuracy = 0.7706.
+În termeni clinici, acest model separă cel mai bine accidentările ușoare, moderate și severe pe baza profilului jucătorului și a istoricului de performanță.
+În Random Forest, cel mai important predictor al severității accidentării este Games missed, cu importanță relativă = 0.5243.
+Această variabilă poate fi interpretată ca principalul factor asociat cu severitatea accidentării în acest set de date.
+Rezultatul este relevant pentru bioingineria clinică deoarece susține utilizarea modelelor ML interpretabile în estimarea riscului și severității accidentărilor în fotbalul de înaltă performanță.
+
+FIGURI SALVATE
+- fig_confusion_matrix_logistic_regression.png
+- fig_confusion_matrix_random_forest.png
+- fig8_roc_curve.png
+- fig9_feature_importance.png

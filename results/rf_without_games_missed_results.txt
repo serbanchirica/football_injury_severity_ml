@@ -1,0 +1,63 @@
+PASUL 4B - Comparație Random Forest cu și fără Games missed
+======================================================================
+
+Accuracy RF cu Games missed: 0.7706
+Accuracy RF fără Games missed: 0.4662
+
+CLASSIFICATION REPORT - CU GAMES MISSED
+              precision    recall  f1-score   support
+
+      Usoara       0.64      0.65      0.65       579
+    Moderata       0.75      0.78      0.77      1460
+      Severa       0.87      0.82      0.85      1082
+
+    accuracy                           0.77      3121
+   macro avg       0.76      0.75      0.75      3121
+weighted avg       0.77      0.77      0.77      3121
+
+Confusion Matrix - cu Games missed:
+[[ 377  195    7]
+ [ 200 1138  122]
+ [  11  181  890]]
+
+CLASSIFICATION REPORT - FĂRĂ GAMES MISSED
+              precision    recall  f1-score   support
+
+      Usoara       0.30      0.25      0.27       579
+    Moderata       0.52      0.56      0.54      1460
+      Severa       0.47      0.45      0.46      1082
+
+    accuracy                           0.47      3121
+   macro avg       0.43      0.42      0.42      3121
+weighted avg       0.46      0.47      0.46      3121
+
+Confusion Matrix - fără Games missed:
+[[145 295 139]
+ [220 824 416]
+ [124 472 486]]
+
+FEATURE IMPORTANCE - FĂRĂ GAMES MISSED
+              Predictor  Importanta
+             player_age    0.345596
+   total_minutes_played    0.121409
+   avg_minutes_per_game    0.115724
+      total_appearances    0.110360
+     total_yellow_cards    0.091665
+            total_goals    0.081029
+          total_assists    0.080051
+        total_red_cards    0.028347
+player_position_encoded    0.025819
+
+
+INTERPRETARE CLINICĂ:
+Modelul cu Games missed are accuracy = 0.7706.
+Modelul fără Games missed are accuracy = 0.4662.
+Modelul fără Games missed este mai apropiat de o predicție preventivă, deoarece nu folosește o variabilă care apare după accidentare.
+Dacă performanța scade, acest lucru este normal clinic, deoarece eliminăm o variabilă foarte strâns legată de severitatea deja produsă.
+În modelul fără Games missed, cel mai important predictor este player_age, cu importanță relativă = 0.3456.
+Acest rezultat este mai util pentru discuția biomedicală, deoarece sugerează ce caracteristici ale jucătorului și ale expunerii sportive pot fi asociate cu severitatea accidentării.
+
+FIGURI SALVATE
+- fig10_comparatie_cu_fara_games_missed.png
+- fig11_confusion_matrix_rf_fara_games_missed.png
+- fig12_feature_importance_fara_games_missed.png

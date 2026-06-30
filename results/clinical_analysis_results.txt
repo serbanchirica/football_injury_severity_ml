@@ -1,0 +1,81 @@
+PASUL 5 - Analiză clinică descriptivă
+======================================================================
+
+Această analiză descrie distribuția severității accidentărilor în funcție de poziție, ligă și tipul leziunii.
+Scopul este de a susține interpretarea biomedicală și clinică a rezultatelor ML.
+
+1. Severitatea accidentărilor pe poziție
+injury_severity        Usoara  Moderata  Severa
+player_position_group                          
+Goalkeeper                196       363     338
+Defender                  970      2691    2006
+Midfielder                916      2086    1471
+Forward                   813      2157    1596
+
+2. Severitatea accidentărilor pe ligă
+injury_severity  Usoara  Moderata  Severa
+league                                   
+Bundesliga          902      1879    1313
+La Liga             321      1051     796
+Ligue 1             322      1127     881
+Premier League      393      1232    1289
+Serie A             957      2008    1132
+
+3. Top 15 leziuni severe
+Injury
+Hamstring injury           654
+Muscle injury              385
+Knee injury                348
+Ankle injury               271
+Cruciate ligament tear     226
+Calf injury                196
+muscular problems          188
+Shoulder injury            127
+Fitness                    104
+Thigh problems             100
+Knee problems               98
+Foot injury                 96
+Knee surgery                94
+Torn muscle fiber           92
+Hamstring muscle injury     90
+Name: count, dtype: int64
+
+4. Durata medie de absență pentru cele mai frecvente leziuni
+Injury
+Knee injury          63.844178
+Shoulder injury      47.744770
+Hamstring injury     41.785828
+Ankle injury         41.277972
+Calf injury          34.858140
+Muscle injury        31.962500
+Thigh problems       26.650538
+Knee problems        25.076271
+Fitness              24.711944
+muscular problems    20.555319
+Adductor pain        20.320000
+Knock                18.693878
+Corona virus         14.007099
+Muscle fatigue       12.607717
+Ill                   9.354671
+Name: days_numeric, dtype: float64
+
+5. Durata medie de absență pe poziție
+player_position_group
+Goalkeeper    39.187291
+Defender      37.374096
+Midfielder    34.157389
+Forward       35.825230
+Name: days_numeric, dtype: float64
+
+INTERPRETARE CLINICĂ GENERALĂ
+Distribuția severității pe poziție poate reflecta diferențe biomecanice între rolurile tactice.
+Fundașii și atacanții sunt expuși frecvent la dueluri, sprinturi, accelerări și decelerări, ceea ce poate crește riscul de leziuni musculo-scheletale.
+Durata medie de absență pe tip de leziune oferă o imagine asupra impactului funcțional al diagnosticului asupra disponibilității sportive.
+Leziunile severe sunt relevante clinic deoarece implică recuperare prelungită, reabilitare complexă și risc crescut de recidivă.
+
+FIGURI SALVATE
+- fig13_severitate_pe_pozitie.png
+- fig14_severitate_pe_liga.png
+- fig15_top_leziuni_severe.png
+- fig16_durata_medie_leziuni.png
+- fig17_durata_medie_pozitie.png
