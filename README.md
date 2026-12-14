@@ -77,6 +77,6 @@ Python | Pandas | NumPy | Scikit-learn | Matplotlib | Seaborn
 
 ## Author
 
-Șerban Chirică
+Șerban Chirica
 
 Football Analytics | Machine Learning | Clinical Bioengineering
